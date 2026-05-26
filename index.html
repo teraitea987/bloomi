@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#8B5CF6">
+  <meta name="description" content="Bloomi - Apprends les maths en t'amusant !">
+  <title>Bloomi 🌟</title>
+
+  <!-- Google Fonts : Nunito, police ronde et enfantine -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       ÉCRAN 1 : ACCUEIL
+  ======================================================== -->
+  <div id="screen-welcome" class="screen active" role="main">
+
+    <!-- Étoiles décoratives flottantes en arrière-plan -->
+    <div class="bg-deco" aria-hidden="true">
+      <span class="deco-star" style="--x:8%;--y:12%;--s:1.3;--d:0s">⭐</span>
+      <span class="deco-star" style="--x:85%;--y:8%;--s:0.9;--d:0.7s">✨</span>
+      <span class="deco-star" style="--x:92%;--y:55%;--s:1.1;--d:1.4s">⭐</span>
+      <span class="deco-star" style="--x:4%;--y:65%;--s:0.8;--d:2s">✨</span>
+      <span class="deco-star" style="--x:45%;--y:4%;--s:0.7;--d:0.3s">⭐</span>
+      <span class="deco-star" style="--x:70%;--y:85%;--s:1;--d:1s">✨</span>
+      <span class="deco-star" style="--x:20%;--y:88%;--s:0.6;--d:1.8s">⭐</span>
+    </div>
+
+    <div class="screen-inner welcome-inner">
+
+      <!-- Logo Bloomi -->
+      <div class="logo-block">
+        <div class="logo-name" id="logo-tap-zone" aria-label="Logo Bloomi">Bloomi</div>
+        <div class="logo-tagline">Apprends en t'amusant !</div>
+      </div>
+
+      <!-- Mascotte Lumi (étoile SVG inline) -->
+      <div class="mascot-wrap" id="mascot-home" aria-label="Mascotte Lumi">
+        <div class="mascot-svg-wrap mascot-float" id="mascot-svg-home">
+          <!-- SVG injecté par ui.js -->
+        </div>
+        <div class="speech-bubble" id="home-bubble">
+          Salut ! Je suis <strong>Lumi</strong> ! 👋
+        </div>
+      </div>
+
+      <!-- Compteur d'étoiles total -->
+      <div class="stars-total-bar" id="stars-total-bar" aria-label="Total étoiles">
+        <span class="stars-total-icon">⭐</span>
+        <span class="stars-total-num" id="stars-total-num">0</span>
+        <span class="stars-total-label">étoiles gagnées</span>
+      </div>
+
+      <!-- Bouton principal -->
+      <button class="btn-primary btn-huge pulse-btn" id="btn-play" aria-label="Commencer à jouer">
+        Jouer ! 🎮
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 2 : CHOIX DE LA MATIÈRE
+  ======================================================== -->
+  <div id="screen-subject" class="screen" role="main">
+    <div class="screen-inner">
+
+      <header class="top-bar">
+        <button class="btn-back" id="back-from-subject" aria-label="Retour accueil">← Retour</button>
+        <h1 class="top-title">Que veux-tu faire ?</h1>
+        <div class="top-spacer"></div>
+      </header>
+
+      <div class="subject-grid" role="list">
+
+        <!-- Maths (actif) -->
+        <button class="subject-card card-math" id="card-math" role="listitem" aria-label="Mathématiques">
+          <div class="subject-emoji" aria-hidden="true">🔢</div>
+          <div class="subject-name">Maths</div>
+          <div class="subject-desc">Calculs amusants</div>
+        </button>
+
+        <!-- Français (bientôt) -->
+        <div class="subject-card card-soon" role="listitem" aria-label="Français bientôt disponible">
+          <div class="subject-emoji" aria-hidden="true">📖</div>
+          <div class="subject-name">Français</div>
+          <div class="soon-badge">Bientôt !</div>
+        </div>
+
+        <!-- Quiz (bientôt) -->
+        <div class="subject-card card-soon" role="listitem" aria-label="Quiz bientôt disponible">
+          <div class="subject-emoji" aria-hidden="true">🌍</div>
+          <div class="subject-name">Quiz</div>
+          <div class="soon-badge">Bientôt !</div>
+        </div>
+
+        <!-- Logique (bientôt) -->
+        <div class="subject-card card-soon" role="listitem" aria-label="Logique bientôt disponible">
+          <div class="subject-emoji" aria-hidden="true">🎨</div>
+          <div class="subject-name">Logique</div>
+          <div class="soon-badge">Bientôt !</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 3 : TYPE D'EXERCICE (maths)
+  ======================================================== -->
+  <div id="screen-math-type" class="screen" role="main">
+    <div class="screen-inner">
+
+      <header class="top-bar">
+        <button class="btn-back" id="back-from-math-type" aria-label="Retour matières">← Retour</button>
+        <h1 class="top-title">Quel calcul ?</h1>
+        <div class="top-spacer"></div>
+      </header>
+
+      <!-- Petite mascotte -->
+      <div class="mascot-small-wrap" aria-hidden="true">
+        <div id="mascot-svg-type" class="mascot-svg-small mascot-float"></div>
+      </div>
+
+      <div class="type-grid" role="list">
+
+        <button class="type-card type-add" id="type-addition" role="listitem" aria-label="Addition">
+          <div class="type-emoji" aria-hidden="true">➕</div>
+          <div class="type-name">Addition</div>
+          <div class="type-ex">3 + 4 = ?</div>
+        </button>
+
+        <button class="type-card type-sub" id="type-subtraction" role="listitem" aria-label="Soustraction">
+          <div class="type-emoji" aria-hidden="true">➖</div>
+          <div class="type-name">Soustraction</div>
+          <div class="type-ex">8 − 3 = ?</div>
+        </button>
+
+        <button class="type-card type-mul" id="type-multiplication" role="listitem" aria-label="Multiplication">
+          <div class="type-emoji" aria-hidden="true">✖️</div>
+          <div class="type-name">Multiplication</div>
+          <div class="type-ex">4 × 3 = ?</div>
+        </button>
+
+        <button class="type-card type-mix" id="type-mixed" role="listitem" aria-label="Exercices mélangés surprise">
+          <div class="type-emoji" aria-hidden="true">🎲</div>
+          <div class="type-name">Surprise !</div>
+          <div class="type-ex">Tout mélangé</div>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 4 : CHOIX DU NIVEAU
+  ======================================================== -->
+  <div id="screen-level" class="screen" role="main">
+    <div class="screen-inner">
+
+      <header class="top-bar">
+        <button class="btn-back" id="back-from-level" aria-label="Retour type d'exercice">← Retour</button>
+        <h1 class="top-title">Choisis ton niveau</h1>
+        <div class="top-spacer"></div>
+      </header>
+
+      <div class="level-list" role="list">
+
+        <button class="level-card level-easy" id="level-easy" role="listitem" aria-label="Niveau facile">
+          <div class="level-left">
+            <div class="level-emoji" aria-hidden="true">🌱</div>
+            <div class="level-info">
+              <div class="level-name">Facile</div>
+              <div class="level-desc">Petits nombres</div>
+            </div>
+          </div>
+          <div class="level-stars-preview" aria-hidden="true">⭐</div>
+        </button>
+
+        <button class="level-card level-medium" id="level-medium" role="listitem" aria-label="Niveau moyen">
+          <div class="level-left">
+            <div class="level-emoji" aria-hidden="true">🌟</div>
+            <div class="level-info">
+              <div class="level-name">Moyen</div>
+              <div class="level-desc">Un peu plus dur !</div>
+            </div>
+          </div>
+          <div class="level-stars-preview" aria-hidden="true">⭐⭐</div>
+        </button>
+
+        <button class="level-card level-hard" id="level-hard" role="listitem" aria-label="Niveau fort">
+          <div class="level-left">
+            <div class="level-emoji" aria-hidden="true">🚀</div>
+            <div class="level-info">
+              <div class="level-name">Fort !</div>
+              <div class="level-desc">Pour les champions !</div>
+            </div>
+          </div>
+          <div class="level-stars-preview" aria-hidden="true">⭐⭐⭐</div>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 5 : EXERCICE
+  ======================================================== -->
+  <div id="screen-exercise" class="screen" role="main">
+    <div class="screen-inner exercise-inner">
+
+      <!-- En-tête : exit + barre de progression + score -->
+      <header class="exercise-header">
+        <button class="btn-exit" id="btn-exit" aria-label="Quitter l'exercice">✕</button>
+        <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-label" id="progress-label">1 / 10</div>
+        </div>
+        <div class="score-chip" id="score-chip" aria-label="Score actuel">
+          ⭐ <span id="live-score">0</span>
+        </div>
+      </header>
+
+      <!-- Badge combo (affiché quand 3+ bonnes réponses d'affilée) -->
+      <div class="combo-badge hidden" id="combo-badge" aria-live="polite"></div>
+
+      <!-- Carte de la question -->
+      <div class="question-area">
+        <div class="question-card" id="question-card">
+          <div class="question-num" id="question-num">Question 1</div>
+          <div class="question-text" id="question-text" aria-live="polite">5 + 3 = ?</div>
+        </div>
+      </div>
+
+      <!-- Grille des réponses (générée dynamiquement) -->
+      <div class="answers-grid" id="answers-grid" role="group" aria-label="Choix de réponses">
+        <!-- 4 boutons injectés par exercises.js -->
+      </div>
+
+      <!-- Message de feedback inline (sous les boutons) -->
+      <div class="inline-feedback hidden" id="inline-feedback" aria-live="assertive">
+        <span id="feedback-emoji" aria-hidden="true">✅</span>
+        <span id="feedback-msg">Bravo !</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 6 : RÉSULTATS
+  ======================================================== -->
+  <div id="screen-result" class="screen" role="main">
+    <div class="screen-inner result-inner">
+
+      <!-- Confettis (injectés par ui.js) -->
+      <div id="confetti-zone" aria-hidden="true"></div>
+
+      <!-- Mascotte résultat -->
+      <div class="result-mascot-wrap" aria-hidden="true">
+        <div id="mascot-svg-result" class="mascot-result mascot-bounce"></div>
+      </div>
+
+      <div class="result-title" id="result-title">Bravo !</div>
+      <div class="result-subtitle" id="result-subtitle">Tu as terminé les exercices !</div>
+
+      <!-- Étoiles gagnées (animées) -->
+      <div class="stars-earned-row" id="stars-earned-row" aria-label="Étoiles gagnées">
+        <!-- Injecté dynamiquement -->
+      </div>
+
+      <!-- Score -->
+      <div class="result-score-card">
+        <div class="result-score-label">Ton score</div>
+        <div class="result-score-val">
+          <span id="result-score">0</span><span class="result-score-denom"> / 10</span>
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="result-btns">
+        <button class="btn-primary btn-large" id="btn-replay" aria-label="Rejouer le même exercice">
+          Rejouer ! 🔄
+        </button>
+        <button class="btn-secondary btn-large" id="btn-home" aria-label="Retour accueil">
+          Accueil 🏠
+        </button>
+      </div>
+
+      <!-- Total cumulé -->
+      <div class="total-stars-summary" aria-label="Total d'étoiles">
+        Total : <span id="result-total-stars">0</span> ⭐ étoiles
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       ÉCRAN 7 : ADMINISTRATION (accès secret)
+  ======================================================== -->
+  <div id="screen-admin" class="screen" role="main">
+    <div class="screen-inner admin-inner">
+
+      <header class="top-bar">
+        <button class="btn-back" id="back-from-admin" aria-label="Retour accueil">← Retour</button>
+        <h1 class="top-title">⚙️ Admin</h1>
+        <div class="top-spacer"></div>
+      </header>
+
+      <div class="admin-section">
+        <h2 class="admin-section-title">📊 Statistiques</h2>
+        <div id="admin-stats" class="admin-stats-grid"></div>
+      </div>
+
+      <div class="admin-section">
+        <h2 class="admin-section-title">⚙️ Configuration</h2>
+
+        <div class="admin-row">
+          <label class="admin-label" for="admin-q-count">Questions par session</label>
+          <div class="admin-stepper">
+            <button class="stepper-btn" id="stepper-minus" aria-label="Moins de questions">−</button>
+            <span class="stepper-val" id="admin-q-count">10</span>
+            <button class="stepper-btn" id="stepper-plus" aria-label="Plus de questions">+</button>
+          </div>
+        </div>
+
+        <div class="admin-row">
+          <label class="admin-label" for="admin-sounds">Sons activés</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="admin-sounds" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="admin-section">
+        <h2 class="admin-section-title">🗑️ Réinitialisation</h2>
+        <button class="btn-danger" id="btn-reset">Effacer tous les progrès</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       OVERLAYS GLOBAUX
+  ======================================================== -->
+
+  <!-- Fond semi-transparent pour modals -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="presentation"></div>
+
+  <!-- Modal : confirmation de sortie -->
+  <div id="modal-exit" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-exit-title">
+    <div class="modal-body">
+      <div class="modal-mascot" aria-hidden="true">😯</div>
+      <div class="modal-title" id="modal-exit-title">Tu veux vraiment arrêter ?</div>
+      <div class="modal-desc">Ton score ne sera pas sauvegardé !</div>
+      <div class="modal-btns">
+        <button class="btn-danger" id="modal-exit-yes">Oui, partir</button>
+        <button class="btn-secondary" id="modal-exit-no">Non, continuer !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal : confirmation reset progrès -->
+  <div id="modal-reset" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal-body">
+      <div class="modal-mascot" aria-hidden="true">⚠️</div>
+      <div class="modal-title" id="modal-reset-title">Effacer tout ?</div>
+      <div class="modal-desc">Cette action est définitive.</div>
+      <div class="modal-btns">
+        <button class="btn-danger" id="modal-reset-yes">Oui, effacer</button>
+        <button class="btn-secondary" id="modal-reset-no">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay feedback correct/incorrect (plein écran, court) -->
+  <div id="feedback-flash" class="feedback-flash hidden" aria-hidden="true">
+    <div class="feedback-flash-content">
+      <div class="feedback-flash-emoji" id="flash-emoji">✅</div>
+      <div class="feedback-flash-text" id="flash-text">Bravo !</div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       SCRIPTS (ordre d'importance)
+  ======================================================== -->
+  <script src="js/config.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
