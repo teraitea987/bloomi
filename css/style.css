@@ -100,6 +100,8 @@ button {
   border: none;
   outline: none;
   background: none;
+  /* Prévient le zoom double-tap sans bloquer les événements click */
+  touch-action: manipulation;
 }
 
 button:focus-visible {
@@ -306,6 +308,7 @@ img, svg { display: block; max-width: 100%; }
   letter-spacing: -1px;
   cursor: default;
   user-select: none;
+  touch-action: manipulation;
 }
 
 .logo-tagline {
@@ -416,6 +419,7 @@ img, svg { display: block; max-width: 100%; }
   background: linear-gradient(135deg, #F0EBFF 0%, #E9D5FF 100%);
   border-color: var(--purple-light);
   box-shadow: var(--shadow-md);
+  touch-action: manipulation;
 }
 .card-math:active { transform: scale(0.93); }
 

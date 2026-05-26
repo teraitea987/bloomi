@@ -237,10 +237,6 @@ const App = (() => {
     _on('modal-reset-no',     'click', UI.closeModal);
     _on('modal-overlay',      'click', UI.closeModal);
 
-    /* Empêcher le zoom double-tap sur mobile */
-    document.addEventListener('touchend', e => {
-      if (e.target.tagName === 'BUTTON') e.preventDefault();
-    }, { passive: false });
   }
 
   /** Raccourci pour addEventListener avec ID. */
